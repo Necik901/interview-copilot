@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; width: 512px; height: 512px; background: transparent; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#7c7bf5"/>
+      <stop offset="0.55" stop-color="#5b52e8"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#g)"/>
+  <!-- 顶部高光 -->
+  <rect x="16" y="16" width="480" height="240" rx="108" fill="url(#glow)"/>
+
+  <!-- 麦克风 -->
+  <g stroke="#ffffff" stroke-linecap="round" fill="none">
+    <rect x="213" y="118" width="86" height="150" rx="43" fill="#ffffff" stroke="none"/>
+    <path d="M170 246c0 47 38 86 86 86s86-39 86-86" stroke-width="19"/>
+    <path d="M256 332v52" stroke-width="19"/>
+    <path d="M214 392h84" stroke-width="19"/>
+  </g>
+
+  <!-- 右侧声波 -->
+  <g stroke="#ffffff" stroke-linecap="round" stroke-width="12" opacity="0.5">
+    <path d="M352 210c22 26 22 66 0 92"/>
+  </g>
+  <g stroke="#ffffff" stroke-linecap="round" stroke-width="12" opacity="0.26">
+    <path d="M382 186c36 42 36 106 0 148"/>
+  </g>
+</svg>
+</body>
+</html>

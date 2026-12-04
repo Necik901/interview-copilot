@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 本项目的 build/ 存放打包图标资源，需要入库
+# （覆盖全局忽略规则中针对 Python 产物的 build/）
+!build/
+!build/icon.png
+!build/icon.ico
+
+# 打包产物（安装包通过 GitHub Releases 分发，不入库）
+dist/
+
+# 本地设置文件（含 API Key 与个人简历，绝不能提交）
+dev/*-settings.json
+dev/settings.json
+settings.json
+*.local
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

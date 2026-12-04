@@ -1,0 +1,62 @@
+{
+  "name": "interview-copilot",
+  "productName": "面试提词器",
+  "version": "1.0.0",
+  "description": "实时面试辅助助手：听声识别问题，结合简历由 AI 生成可照读的口语化回答",
+  "main": "main.js",
+  "author": "Necik901",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron dev/make-icon.js && electron dev/make-ico.js",
+    "dist": "electron-builder --win --x64 --dir && node dev/set-icon.js && electron-builder --win --x64 --prepackaged dist/win-unpacked",
+    "mock": "node dev/mock-server.js"
+  },
+  "dependencies": {
+    "mammoth": "^1.8.0",
+    "pdf-parse": "1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.1"
+  },
+  "build": {
+    "appId": "com.local.interviewcopilot",
+    "productName": "InterviewCopilot",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "面试提词器"
+    }
+  }
+}

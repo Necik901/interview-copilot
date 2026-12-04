@@ -16,6 +16,11 @@ dev/settings.json
 settings.json
 *.local
 
+# 语音样本与界面截图（可能包含个人声纹、简历内容，不入库）
+dev/*.wav
+screenshot*.png
+screenshot*.jpg
+
 # 日志与临时文件
 *.log
 npm-debug.log*
